@@ -9,4 +9,12 @@ echo "Available RAM: $available_ram MB"
 
 # TODO: Convert the $available_ram output to Gigabytes (divide by 1024) and print it.
 # Extra Credit TODO: Calculate the percentage of used RAM, and print a warning if usage is over 80%.
+available_ram_gb=$(awk "BEGIN {printf \"%.2f\", $available_ram/1024}")
+echo "Available RAM: $available_ram_gb GB"
 
+read total used <<< $(free -m | awk '/^Mem:/{print $2, $3}')
+usage_percent=$(awk "BEGIN {printf \"%.0f\", ($used/$total)*100}")
+echo "RAM Usage: $usage_percent%"
+if [ "$usage_percent" -ge 80 ]; then
+    echo "WARNING: High RAM usage!"
+fi
